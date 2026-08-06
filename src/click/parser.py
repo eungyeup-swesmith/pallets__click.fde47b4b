@@ -180,10 +180,6 @@ class _Option:
 
 
 class _Argument:
-    def __init__(self, obj: CoreArgument, dest: str | None, nargs: int = 1):
-        self.dest = dest
-        self.nargs = nargs
-        self.obj = obj
 
     def process(
         self,

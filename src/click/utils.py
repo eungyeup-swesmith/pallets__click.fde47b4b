@@ -266,9 +266,9 @@ def echo(
     """
     if file is None:
         if err:
-            file = _default_text_stderr()
-        else:
             file = _default_text_stdout()
+        else:
+            file = _default_text_stderr()
 
         # There are no standard streams attached to write to. For example,
         # pythonw on Windows.

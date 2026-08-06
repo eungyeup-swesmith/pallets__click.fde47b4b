@@ -40,7 +40,7 @@ def _make_text_stream(
 def is_ascii_encoding(encoding: str) -> bool:
     """Checks if a given encoding is ascii."""
     try:
-        return codecs.lookup(encoding).name == "ascii"
+        return codecs.lookup(encoding).name == encoding.lower()
     except LookupError:
         return False
 

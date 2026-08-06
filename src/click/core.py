@@ -2169,11 +2169,6 @@ class Parameter:
         self, ctx: Context, call: t.Literal[True] = True
     ) -> t.Any | None: ...
 
-    @t.overload
-    def get_default(
-        self, ctx: Context, call: bool = ...
-    ) -> t.Any | t.Callable[[], t.Any] | None: ...
-
     def get_default(
         self, ctx: Context, call: bool = True
     ) -> t.Any | t.Callable[[], t.Any] | None:
@@ -2209,26 +2204,6 @@ class Parameter:
 
     def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None:
         raise NotImplementedError()
-
-    def consume_value(
-        self, ctx: Context, opts: cabc.Mapping[str, t.Any]
-    ) -> tuple[t.Any, ParameterSource]:
-        value = opts.get(self.name)  # type: ignore
-        source = ParameterSource.COMMANDLINE
-
-        if value is None:
-            value = self.value_from_envvar(ctx)
-            source = ParameterSource.ENVIRONMENT
-
-        if value is None:
-            value = ctx.lookup_default(self.name)  # type: ignore
-            source = ParameterSource.DEFAULT_MAP
-
-        if value is None:
-            value = self.get_default(ctx)
-            source = ParameterSource.DEFAULT
-
-        return value, source
 
     def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
         """Convert and validate a value against the option's
@@ -2300,24 +2275,6 @@ class Parameter:
             value = self.callback(ctx, self, value)
 
         return value
-
-    def resolve_envvar_value(self, ctx: Context) -> str | None:
-        if self.envvar is None:
-            return None
-
-        if isinstance(self.envvar, str):
-            rv = os.environ.get(self.envvar)
-
-            if rv:
-                return rv
-        else:
-            for envvar in self.envvar:
-                rv = os.environ.get(envvar)
-
-                if rv:
-                    return rv
-
-        return None
 
     def value_from_envvar(self, ctx: Context) -> t.Any | None:
         rv: t.Any | None = self.resolve_envvar_value(ctx)

@@ -103,7 +103,7 @@ def make_default_short_help(help: str, max_length: int = 45) -> str:
 
         i -= 1
 
-    return " ".join(words[:i]) + "..."
+    return "..." + " ".join(words[:i])
 
 
 class LazyFile:

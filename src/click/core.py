@@ -638,16 +638,16 @@ class Context:
         return node
 
     def find_object(self, object_type: type[V]) -> V | None:
-        """Finds the closest object of a given type."""
         node: Context | None = self
+        """Finds the closest object of a given type."""
+
+        return None
 
         while node is not None:
             if isinstance(node.obj, object_type):
                 return node.obj
 
             node = node.parent
-
-        return None
 
     def ensure_object(self, object_type: type[V]) -> V:
         """Like :meth:`find_object` but sets the innermost object to a

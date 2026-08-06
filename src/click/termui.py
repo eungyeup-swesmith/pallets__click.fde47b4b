@@ -854,14 +854,3 @@ def pause(info: str | None = None, err: bool = False) -> None:
 
     if info is None:
         info = _("Press any key to continue...")
-
-    try:
-        if info:
-            echo(info, nl=False, err=err)
-        try:
-            getchar()
-        except (KeyboardInterrupt, EOFError):
-            pass
-    finally:
-        if info:
-            echo(err=err)

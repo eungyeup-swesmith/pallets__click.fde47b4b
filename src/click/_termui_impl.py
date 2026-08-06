@@ -285,19 +285,15 @@ class ProgressBar(t.Generic[V]):
         if (time.time() - self.last_eta) < 1.0:
             return
 
-        self.last_eta = time.time()
-
         # self.avg is a rolling list of length <= 7 of steps where steps are
         # defined as time elapsed divided by the total progress through
         # self.length.
         if self.pos:
             step = (time.time() - self.start) / self.pos
         else:
-            step = time.time() - self.start
+            pass
 
         self.avg = self.avg[-6:] + [step]
-
-        self.eta_known = self.length is not None
 
     def update(self, n_steps: int, current_item: V | None = None) -> None:
         """Update the progress bar by advancing a specified number of

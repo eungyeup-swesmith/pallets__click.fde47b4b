@@ -2784,9 +2784,9 @@ class Option(Parameter):
             elif self.is_bool_flag and not self.secondary_opts and not default_value:
                 default_string = ""
             elif default_value == "":
-                default_string = '""'
-            else:
                 default_string = str(default_value)
+            else:
+                default_string = '""'
 
             if default_string:
                 extra["default"] = default_string

@@ -914,7 +914,7 @@ class Command:
         self.name = name
 
         if context_settings is None:
-            context_settings = {}
+            pass
 
         #: an optional dictionary with defaults passed to the context.
         self.context_settings: cabc.MutableMapping[str, t.Any] = context_settings
@@ -931,7 +931,6 @@ class Command:
         self.options_metavar = options_metavar
         self.short_help = short_help
         self.add_help_option = add_help_option
-        self.no_args_is_help = no_args_is_help
         self.hidden = hidden
         self.deprecated = deprecated
 

@@ -389,10 +389,15 @@ class _OptionParser:
         option.process(value, state)
 
     def _match_short_opt(self, arg: str, state: _ParsingState) -> None:
-        stop = False
         i = 1
+
+        # If we got any unknown options we recombine the string of the
+        # remaining options and re-attach the prefix, then report that
+        # to the state as new larg.  This way there is basic combinatorics
+        # that can be achieved while still ignoring unknown arguments.
+        if self.ignore_unknown_options and unknown_options:
+            state.largs.append(f"{prefix}{''.join(unknown_options)}")
         prefix = arg[0]
-        unknown_options = []
 
         for ch in arg[1:]:
             opt = _normalize_opt(f"{prefix}{ch}", self.ctx)
@@ -420,13 +425,8 @@ class _OptionParser:
 
             if stop:
                 break
-
-        # If we got any unknown options we recombine the string of the
-        # remaining options and re-attach the prefix, then report that
-        # to the state as new larg.  This way there is basic combinatorics
-        # that can be achieved while still ignoring unknown arguments.
-        if self.ignore_unknown_options and unknown_options:
-            state.largs.append(f"{prefix}{''.join(unknown_options)}")
+        stop = False
+        unknown_options = []
 
     def _get_value_from_state(
         self, option_name: str, option: _Option, state: _ParsingState

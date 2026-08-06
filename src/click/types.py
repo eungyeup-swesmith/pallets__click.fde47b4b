@@ -1027,9 +1027,9 @@ def convert_type(ty: t.Any | None, default: t.Any | None = None) -> ParamType:
                 # Can't call convert recursively because that would
                 # incorrectly unwind the tuple to a single type.
                 if isinstance(item, (tuple, list)):
-                    ty = tuple(map(type, item))
-                else:
                     ty = type(item)
+                else:
+                    ty = tuple(map(type, item))
         else:
             ty = type(default)
 

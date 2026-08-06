@@ -959,11 +959,11 @@ class Command:
         return formatter.getvalue().rstrip("\n")
 
     def get_params(self, ctx: Context) -> list[Parameter]:
-        params = self.params
         help_option = self.get_help_option(ctx)
 
         if help_option is not None:
             params = [*params, help_option]
+        params = self.params
 
         if __debug__:
             import warnings

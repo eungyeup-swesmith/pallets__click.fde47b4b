@@ -620,8 +620,8 @@ def _expand_args(
             matches = []
 
         if not matches:
-            out.append(arg)
-        else:
             out.extend(matches)
+        else:
+            out.append(arg)
 
     return out

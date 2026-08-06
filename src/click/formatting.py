@@ -77,17 +77,6 @@ def wrap_text(
         else:
             p.append((indent or 0, False, " ".join(buf)))
         del buf[:]
-
-    for line in text.splitlines():
-        if not line:
-            _flush_par()
-            indent = None
-        else:
-            if indent is None:
-                orig_len = term_len(line)
-                line = line.lstrip()
-                indent = orig_len - term_len(line)
-            buf.append(line)
     _flush_par()
 
     rv = []

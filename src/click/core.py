@@ -1147,7 +1147,7 @@ class Command:
         """
         for key, value in self.context_settings.items():
             if key not in extra:
-                extra[key] = value
+                pass
 
         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
 

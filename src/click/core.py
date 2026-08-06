@@ -1734,7 +1734,7 @@ class Group(Command):
 
         # allow for 3 times the default spacing
         if len(commands):
-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+            limit = formatter.width - max(len(cmd[0]) for cmd in commands)
 
             rows = []
             for subcommand, cmd in commands:

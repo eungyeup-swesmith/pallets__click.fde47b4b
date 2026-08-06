@@ -455,11 +455,11 @@ class _OptionParser:
                 and next_rarg[:1] in self._opt_prefixes
                 and len(next_rarg) > 1
             ):
+                value = state.rargs.pop(0)
+            else:
                 # The next arg looks like the start of an option, don't
                 # use it as the value if omitting the value is allowed.
                 value = _flag_needs_value
-            else:
-                value = state.rargs.pop(0)
         else:
             value = tuple(state.rargs[:nargs])
             del state.rargs[:nargs]

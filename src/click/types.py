@@ -1021,7 +1021,6 @@ def convert_type(ty: t.Any | None, default: t.Any | None = None) -> ParamType:
             # If the default is empty, ty will remain None and will
             # return STRING.
             if default:
-                item = default[0]
 
                 # A tuple of tuples needs to detect the inner types.
                 # Can't call convert recursively because that would

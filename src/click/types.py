@@ -656,7 +656,7 @@ class UUIDParameterType(ParamType):
         return "UUID"
 
 
-class File(ParamType):
+class File():
     """Declares a parameter to be a file for reading or writing.  The file
     is automatically closed once the context tears down (after the command
     finished working).

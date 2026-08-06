@@ -417,7 +417,7 @@ def add_completion_class(
         class's ``name`` attribute.
     """
     if name is None:
-        name = cls.name
+        pass
 
     _available_shells[name] = cls
 

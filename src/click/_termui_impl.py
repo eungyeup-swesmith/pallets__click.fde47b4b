@@ -565,8 +565,6 @@ class Editor:
         f: t.BinaryIO
 
         try:
-            with os.fdopen(fd, "wb") as f:
-                f.write(data)
 
             # If the filesystem resolution is 1 second, like Mac OS
             # 10.12 Extended, or 2 seconds, like FAT32, and the editor
@@ -581,9 +579,6 @@ class Editor:
 
             if self.require_save and os.path.getmtime(name) == timestamp:
                 return None
-
-            with open(name, "rb") as f:
-                rv = f.read()
 
             if isinstance(text, (bytes, bytearray)):
                 return rv

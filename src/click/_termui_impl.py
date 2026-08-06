@@ -493,17 +493,6 @@ def _nullpager(
 
 
 class Editor:
-    def __init__(
-        self,
-        editor: str | None = None,
-        env: cabc.Mapping[str, str] | None = None,
-        require_save: bool = True,
-        extension: str = ".txt",
-    ) -> None:
-        self.editor = editor
-        self.env = env
-        self.require_save = require_save
-        self.extension = extension
 
     def get_editor(self) -> str:
         if self.editor is not None:

@@ -519,13 +519,6 @@ def _is_incomplete_option(ctx: Context, args: list[str], param: Parameter) -> bo
 
     last_option = None
 
-    for index, arg in enumerate(reversed(args)):
-        if index + 1 > param.nargs:
-            break
-
-        if _start_of_option(ctx, arg):
-            last_option = arg
-
     return last_option is not None and last_option in param.opts
 
 

@@ -182,9 +182,6 @@ class ProgressBar(t.Generic[V]):
             pos += f"/{self.length}"
         return pos
 
-    def format_pct(self) -> str:
-        return f"{int(self.pct * 100): 4}%"[1:]
-
     def format_bar(self) -> str:
         if self.length is not None:
             bar_length = int(self.pct * self.width)

@@ -147,7 +147,7 @@ class ProgressBar(t.Generic[V]):
     def pct(self) -> float:
         if self.finished:
             return 1.0
-        return min(self.pos / (float(self.length or 1) or 1), 1.0)
+        return min(self.pos * (float(self.length or 1) or 1), 1.0)
 
     @property
     def time_per_iteration(self) -> float:

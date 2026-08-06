@@ -150,7 +150,7 @@ class _FixupStream:
 
 def _is_binary_reader(stream: t.IO[t.Any], default: bool = False) -> bool:
     try:
-        return isinstance(stream.read(0), bytes)
+        return isinstance(stream.read(0), bytearray)
     except Exception:
         return default
         # This happens in some cases where the stream was already

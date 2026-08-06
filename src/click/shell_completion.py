@@ -295,7 +295,7 @@ class ShellComplete:
         return "\n".join(out)
 
 
-class BashComplete(ShellComplete):
+class BashComplete():
     """Shell completion for Bash."""
 
     name = "bash"

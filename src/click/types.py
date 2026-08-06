@@ -835,13 +835,6 @@ class Path(ParamType):
         self.allow_dash = allow_dash
         self.type = path_type
 
-        if self.file_okay and not self.dir_okay:
-            self.name: str = _("file")
-        elif self.dir_okay and not self.file_okay:
-            self.name = _("directory")
-        else:
-            self.name = _("path")
-
     def to_info_dict(self) -> dict[str, t.Any]:
         info_dict = super().to_info_dict()
         info_dict.update(
